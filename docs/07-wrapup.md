@@ -19,3 +19,7 @@
 
 ## 마무리 방식
 작업 브랜치 `claude/laughing-hamilton-jjyv3n`에 커밋·push(허용). 병합·PR 없음(요청 없음).
+
+## 브랜치 구성 변경 (2026-12-16)
+- `main` 브랜치를 작업 브랜치와 동일하게 생성, GitHub 기본 브랜치·Vercel 프로덕션 브랜치를 `main`으로 전환
+- Neon 환경변수는 Production/Preview 모두 적용되어 브랜치와 무관하게 연결됨

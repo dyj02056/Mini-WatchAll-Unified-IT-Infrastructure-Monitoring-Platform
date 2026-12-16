@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+  <rect width="1000" height="360" rx="18" fill="#0b1220"/>
+  <text x="500" y="36" text-anchor="middle" fill="#f1f5f9" font-size="20" font-weight="700">🎬 시연 시나리오 3종</text>
+  <g font-size="14" fill="#e2e8f0" text-anchor="middle">
+    <g><rect x="25" y="60" width="300" height="275" rx="16" fill="#0f2a3d" stroke="#22d3ee"/><text x="175" y="105" font-size="40">🔌</text><text x="175" y="140" font-size="18" font-weight="700">① 링크 다운</text>
+    <text x="175" y="175" fill="#94a3b8">HQ ↔ Branch-A 회선 단절</text><text x="175" y="205">ifOperStatus = down</text><text x="175" y="235" fill="#f87171" font-weight="700">LinkDown · critical</text><text x="175" y="265">→ 🎫 긴급 티켓</text><text x="175" y="295" fill="#34d399">복구 → ✅ 해결</text></g>
+    <g><rect x="350" y="60" width="300" height="275" rx="16" fill="#3a2a10" stroke="#fb923c"/><text x="500" y="105" font-size="40">💾</text><text x="500" y="140" font-size="18" font-weight="700">② 서버 디스크 풀</text>
+    <text x="500" y="175" fill="#94a3b8">rocky-a 디스크 97%</text><text x="500" y="205">사용률 &gt; 90% (5m)</text><text x="500" y="235" fill="#fbbf24" font-weight="700">DiskUsageHigh · warning</text><text x="500" y="265">→ 🎫 높음 티켓</text><text x="500" y="295" fill="#34d399">복구 → ✅ 해결</text></g>
+    <g><rect x="675" y="60" width="300" height="275" rx="16" fill="#2b1f4a" stroke="#a78bfa"/><text x="825" y="105" font-size="40">☸️</text><text x="825" y="140" font-size="18" font-weight="700">③ Pod 크래시</text>
+    <text x="825" y="175" fill="#94a3b8">grafana CrashLoopBackOff</text><text x="825" y="205">재시작 ≥ 3회</text><text x="825" y="235" fill="#fbbf24" font-weight="700">PodCrashLoop · warning</text><text x="825" y="265">→ 🎫 높음 티켓</text><text x="825" y="295" fill="#34d399">복구 → ✅ 해결</text></g>
+  </g>
+</svg>

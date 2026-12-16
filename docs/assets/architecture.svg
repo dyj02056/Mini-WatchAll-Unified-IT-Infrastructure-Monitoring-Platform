@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#64748b"/></marker></defs>
+  <rect width="1000" height="560" rx="18" fill="#0b1220"/>
+  <text x="500" y="38" text-anchor="middle" fill="#f1f5f9" font-size="22" font-weight="700">🏗️ 전체 아키텍처</text>
+  <!-- sources -->
+  <g font-size="14" fill="#e2e8f0">
+    <rect x="30" y="70" width="210" height="100" rx="14" fill="#0f2a3d" stroke="#22d3ee"/><text x="135" y="98" text-anchor="middle" font-weight="700">🌐 네트워크</text><text x="135" y="122" text-anchor="middle" font-size="12" fill="#94a3b8">containerlab · FRRouting</text><text x="135" y="142" text-anchor="middle" font-size="12" fill="#94a3b8">snmp · blackbox · ntopng</text>
+    <rect x="30" y="190" width="210" height="100" rx="14" fill="#10301f" stroke="#22c55e"/><text x="135" y="218" text-anchor="middle" font-weight="700">🖥️ 서버 ×3</text><text x="135" y="242" text-anchor="middle" font-size="12" fill="#94a3b8">Rocky Linux · node_exporter</text><text x="135" y="262" text-anchor="middle" font-size="12" fill="#94a3b8">Ansible 배포·점검</text>
+    <rect x="30" y="310" width="210" height="100" rx="14" fill="#2b1f4a" stroke="#a78bfa"/><text x="135" y="338" text-anchor="middle" font-weight="700">☸️ 쿠버네티스</text><text x="135" y="362" text-anchor="middle" font-size="12" fill="#94a3b8">k3s · Helm</text><text x="135" y="382" text-anchor="middle" font-size="12" fill="#94a3b8">kube-state-metrics</text>
+    <rect x="30" y="430" width="210" height="100" rx="14" fill="#3b1d1d" stroke="#f87171"/><text x="135" y="458" text-anchor="middle" font-weight="700">🛡️ 보안</text><text x="135" y="482" text-anchor="middle" font-size="12" fill="#94a3b8">Wazuh (로그·FIM)</text><text x="135" y="502" text-anchor="middle" font-size="12" fill="#94a3b8">Trivy (이미지 취약점)</text>
+  </g>
+  <!-- collectors -->
+  <g font-size="14" fill="#e2e8f0">
+    <rect x="330" y="110" width="190" height="90" rx="14" fill="#3a2a10" stroke="#fb923c"/><text x="425" y="140" text-anchor="middle" font-weight="700">📈 Prometheus</text><text x="425" y="165" text-anchor="middle" font-size="12" fill="#94a3b8">메트릭 수집 · 규칙 평가</text>
+    <rect x="330" y="330" width="190" height="90" rx="14" fill="#10303a" stroke="#38bdf8"/><text x="425" y="360" text-anchor="middle" font-weight="700">📜 Loki / Wazuh</text><text x="425" y="385" text-anchor="middle" font-size="12" fill="#94a3b8">로그·보안 이벤트</text>
+  </g>
+  <!-- grafana -->
+  <g font-size="14" fill="#e2e8f0"><rect x="610" y="190" width="170" height="130" rx="16" fill="#3b2410" stroke="#f97316" stroke-width="2"/><text x="695" y="230" text-anchor="middle" font-size="26">📊</text><text x="695" y="262" text-anchor="middle" font-weight="700">Grafana</text><text x="695" y="284" text-anchor="middle" font-size="12" fill="#94a3b8">통합 대시보드</text></g>
+  <!-- alert -> glpi -->
+  <g font-size="14" fill="#e2e8f0">
+    <rect x="610" y="60" width="170" height="80" rx="14" fill="#3b1d1d" stroke="#ef4444"/><text x="695" y="92" text-anchor="middle" font-weight="700">🔔 Alertmanager</text><text x="695" y="114" text-anchor="middle" font-size="12" fill="#94a3b8">알림 라우팅</text>
+    <rect x="820" y="60" width="150" height="80" rx="14" fill="#10303a" stroke="#22d3ee" stroke-width="2"/><text x="895" y="92" text-anchor="middle" font-weight="700">🎫 GLPI</text><text x="895" y="114" text-anchor="middle" font-size="12" fill="#94a3b8">티켓 · 자산(CMDB)</text>
+    <rect x="820" y="360" width="150" height="120" rx="14" fill="#0f172a" stroke="#6366f1"/><text x="895" y="392" text-anchor="middle" font-weight="700">▲ Next.js</text><text x="895" y="416" text-anchor="middle" font-size="12" fill="#94a3b8">시연 시뮬레이터</text><text x="895" y="436" text-anchor="middle" font-size="12" fill="#94a3b8">Vercel + Neon</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M240 120H330"/><path d="M240 240C285 240 285 170 330 165"/><path d="M240 360C285 360 285 190 330 185"/>
+    <path d="M240 480C290 480 290 400 330 395"/><path d="M240 250C285 330 285 350 330 365"/>
+    <path d="M520 155C570 155 570 230 610 240"/><path d="M520 375C570 375 570 290 610 285"/>
+    <path d="M520 130C560 100 570 100 610 100"/><path d="M780 100H820"/>
+  </g>
+  <path d="M695 320V345Q695 420 820 420" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a)"/>
+  <text x="705" y="372" fill="#64748b" font-size="12">동일 모델 재현</text>
+</svg>

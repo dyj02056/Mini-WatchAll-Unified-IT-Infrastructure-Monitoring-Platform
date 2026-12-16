@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="Mini WatchAll">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+  <rect width="640" height="200" rx="24" fill="#0b1220"/>
+  <rect x="40" y="40" width="120" height="120" rx="28" fill="url(#g)"/>
+  <circle cx="100" cy="100" r="42" fill="none" stroke="#ecfeff" stroke-width="5" opacity=".35"/>
+  <path d="M58 104h22l12-32 20 60 12-36h18" fill="none" stroke="#ecfeff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="190" y="95" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="46" font-weight="800" fill="#f1f5f9">Mini WatchAll</text>
+  <text x="192" y="132" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#67e8f9">Unified IT Infrastructure Monitoring</text>
+  <g fill="#94a3b8" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14"><text x="192" y="160">NETWORK · SERVER · K8S · SECURITY → TICKET</text></g>
+</svg>

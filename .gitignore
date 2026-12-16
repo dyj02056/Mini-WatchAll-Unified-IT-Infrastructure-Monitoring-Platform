@@ -1,0 +1,13 @@
+.worktrees/
+.superpowers/
+.env
+.env.local
+node_modules/
+.next/
+dist/
+__pycache__/
+.vercel/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo

@@ -7,7 +7,7 @@ export function createMemoryDb(): Db {
   return {
     kind: "memory",
     async saveRun(r) { runs.push(r); },
-    async upsertTickets(t) { for (const x of t) tickets.set(x.id, x); },
+    async upsertTickets(session, t) { for (const x of t) tickets.set(`${session}:${x.id}`, x); },
     async listTickets() { return [...tickets.values()].sort((a, b) => b.createdAt - a.createdAt); },
     async listAssets() { return SEED_ASSETS; },
   };

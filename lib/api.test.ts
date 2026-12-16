@@ -22,8 +22,8 @@ describe("db 선택", () => {
 describe("memory 어댑터", () => {
   it("티켓 upsert/조회와 자산 목록", async () => {
     const db = createMemoryDb();
-    await db.upsertTickets([{ id: "T1", alertId: "a", title: "t", priority: "긴급", status: "신규", createdAt: 1 }]);
-    await db.upsertTickets([{ id: "T1", alertId: "a", title: "t", priority: "긴급", status: "해결", createdAt: 1, closedAt: 2 }]);
+    await db.upsertTickets("s1", [{ id: "T1", alertId: "a", title: "t", priority: "긴급", status: "신규", createdAt: 1 }]);
+    await db.upsertTickets("s1", [{ id: "T1", alertId: "a", title: "t", priority: "긴급", status: "해결", createdAt: 1, closedAt: 2 }]);
     const list = await db.listTickets();
     expect(list).toHaveLength(1);
     expect(list[0].status).toBe("해결");
@@ -46,6 +46,15 @@ describe("runScenario", () => {
     const b = r.body as { state: ReturnType<typeof initialState>; db: string };
     expect(b.state.tickets).toHaveLength(1);
     expect(b.db).toBe("memory");
+  });
+  it("조작된 상태(거대 문자열·잘못된 티켓 id)는 무시하고 초기 상태로 처리", async () => {
+    const evil = { ...initialState(), tickets: [{ id: "x'; DROP TABLE tickets;--", alertId: "a", title: "t", priority: "긴급", status: "신규", createdAt: 1 }] };
+    const r = (await runScenario("link-down", "apply", evil as never, 1)).body as { state: ReturnType<typeof initialState> };
+    expect(r.state.tickets).toHaveLength(1);
+    expect(r.state.tickets[0].id).toBe("GLPI-1001");
+    const big = { ...initialState(), log: Array.from({ length: 500 }, () => ({ ts: 1, kind: "alert", msg: "x" })) };
+    const r2 = (await runScenario("link-down", "apply", big as never, 1)).body as { state: ReturnType<typeof initialState> };
+    expect(r2.state.log.length).toBeLessThan(10);
   });
   it("recover → 티켓 해결, 잘못된 state는 초기 상태로 대체", async () => {
     const a = (await runScenario("disk-full", "apply", undefined, 5)).body as { state: ReturnType<typeof initialState> };

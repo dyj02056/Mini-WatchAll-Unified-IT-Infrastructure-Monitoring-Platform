@@ -33,11 +33,12 @@ export function Dashboard({ initial = initialState() }: { initial?: SimState }) 
   const [busy, setBusy] = useState(false);
   const [dbKind, setDbKind] = useState("");
   const [error, setError] = useState("");
+  const [session] = useState(() => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "anon-session"));
 
   async function run(id: ScenarioId, action: "apply" | "recover") {
     setBusy(true); setError("");
     try {
-      const res = await fetch(`/api/scenarios/${id}?action=${action}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ state }) });
+      const res = await fetch(`/api/scenarios/${id}?action=${action}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ state, session }) });
       if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
       const data = await res.json();
       setState(data.state); setDbKind(data.db);

@@ -10,11 +10,11 @@ export function createNeonDb(url: string): Db {
     async saveRun(r: RunRecord) {
       await sql`INSERT INTO scenario_runs (scenario, action, at, alerts, tickets) VALUES (${r.scenario}, ${r.action}, ${r.at}, ${r.alerts}, ${r.tickets})`;
     },
-    async upsertTickets(t: Ticket[]) {
+    async upsertTickets(session: string, t: Ticket[]) {
       for (const x of t) {
-        await sql`INSERT INTO tickets (id, alert_id, title, priority, status, created_at, closed_at)
-          VALUES (${x.id}, ${x.alertId}, ${x.title}, ${x.priority}, ${x.status}, ${x.createdAt}, ${x.closedAt ?? null})
-          ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status, closed_at = EXCLUDED.closed_at`;
+        await sql`INSERT INTO tickets (session_id, id, alert_id, title, priority, status, created_at, closed_at)
+          VALUES (${session}, ${x.id}, ${x.alertId}, ${x.title}, ${x.priority}, ${x.status}, ${x.createdAt}, ${x.closedAt ?? null})
+          ON CONFLICT (session_id, id) DO UPDATE SET status = EXCLUDED.status, closed_at = EXCLUDED.closed_at`;
       }
     },
     async listTickets() {

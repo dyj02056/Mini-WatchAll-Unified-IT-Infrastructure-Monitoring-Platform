@@ -4,7 +4,7 @@ export interface RunRecord { scenario: string; action: "apply" | "recover"; at: 
 export interface Db {
   kind: "memory" | "neon";
   saveRun(r: RunRecord): Promise<void>;
-  upsertTickets(t: Ticket[]): Promise<void>;
+  upsertTickets(session: string, t: Ticket[]): Promise<void>;
   listTickets(): Promise<Ticket[]>;
   listAssets(): Promise<Asset[]>;
 }

@@ -6,8 +6,8 @@ export function TicketList({ tickets }: { tickets: Ticket[] }) {
     <table className="w-full text-left text-xs">
       <thead className="text-slate-500"><tr><th className="py-1">번호</th><th>제목</th><th>우선순위</th><th>상태</th></tr></thead>
       <tbody>
-        {[...tickets].reverse().map((t) => (
-          <tr key={t.id} data-testid={`ticket-${t.id}`} className="border-t border-slate-800">
+        {[...tickets].reverse().map((t, i) => (
+          <tr key={`${t.id}-${i}`} data-testid={`ticket-${t.id}`} className="border-t border-slate-800">
             <td className="py-1.5 font-mono text-cyan-300">{t.id}</td>
             <td className="pr-2">{t.title}</td>
             <td><span className={`rounded px-1.5 py-0.5 ${t.priority === "긴급" ? "bg-red-500/20 text-red-300" : "bg-amber-500/20 text-amber-300"}`}>{t.priority}</span></td>

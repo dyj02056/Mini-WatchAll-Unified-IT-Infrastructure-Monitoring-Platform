@@ -4,8 +4,9 @@ CREATE TABLE IF NOT EXISTS alerts (
   summary TEXT NOT NULL, fired_at BIGINT NOT NULL, resolved_at BIGINT, status TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS tickets (
-  id TEXT PRIMARY KEY, alert_id TEXT NOT NULL, title TEXT NOT NULL, priority TEXT NOT NULL,
-  status TEXT NOT NULL, created_at BIGINT NOT NULL, closed_at BIGINT
+  session_id TEXT NOT NULL, id TEXT NOT NULL, alert_id TEXT NOT NULL, title TEXT NOT NULL, priority TEXT NOT NULL,
+  status TEXT NOT NULL, created_at BIGINT NOT NULL, closed_at BIGINT,
+  PRIMARY KEY (session_id, id)
 );
 CREATE TABLE IF NOT EXISTS assets (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, type TEXT NOT NULL, site TEXT NOT NULL, os TEXT NOT NULL, owner TEXT NOT NULL

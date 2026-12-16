@@ -8,7 +8,7 @@
 
 </div>
 
-> 🌍 **배포:** https://mini-watchall-jsw7.vercel.app
+> 🌍 **라이브 데모:** https://mini-watchall-jsw7.vercel.app
 
 > **와치텍 와치올 연계 ①** — 통합 대시보드, 네트워크·서버·트래픽·컨테이너 관리, 서비스 데스크, IT 자산 관리와 같은 구성을 오픈소스로 축소한 소형 통합 관제 플랫폼입니다.
 
@@ -43,9 +43,24 @@
 
 ## 🖼️ 대시보드 화면
 
-| 정상 | 3가지 장애 동시 발생 |
+> 🌍 라이브 데모: https://mini-watchall-jsw7.vercel.app
+
+### 1) 통합 대시보드 — 정상 → 장애
+| 🟢 정상 상태 | 🔴 3가지 장애 동시 발생 |
 |:---:|:---:|
-| <img src="docs/assets/screenshot-normal.png" width="480"/> | <img src="docs/assets/screenshot-incident.png" width="480"/> |
+| <img src="docs/assets/screenshot-normal.png" width="480" alt="정상"/> | <img src="docs/assets/screenshot-incident.png" width="480" alt="장애"/> |
+
+### 2) 시연 시나리오별 화면
+| 🔌 링크 다운 | 💾 서버 디스크 풀 | ☸️ Pod 크래시 |
+|:---:|:---:|:---:|
+| <img src="docs/assets/screenshot-link-down.png" width="320" alt="링크 다운"/> | <img src="docs/assets/screenshot-disk-full.png" width="320" alt="디스크 풀"/> | <img src="docs/assets/screenshot-pod-crash.png" width="320" alt="Pod 크래시"/> |
+| 토폴로지의 HQ↔Branch-A 회선이 빨간 점선(DOWN) | rocky-a 디스크 97% 경고 | grafana Pod가 CrashLoopBackOff |
+
+### 3) 서비스 데스크 · IT 자산
+| 🎫 티켓 이력 (GLPI 모사) | 🗃️ IT 자산 |
+|:---:|:---:|
+| <img src="docs/assets/screenshot-tickets.png" width="480" alt="티켓"/> | <img src="docs/assets/screenshot-assets.png" width="480" alt="자산"/> |
+| 알림 발화 시 자동 생성, 복구하면 **해결**로 전환 | 라우터·서버·K8s 노드·컨테이너 8건 |
 
 > 대시보드는 **시뮬레이터**입니다. 같은 임계값·같은 흐름을 재현하며, 실제 수집 스택은 `infra/`의 설정으로 띄웁니다.
 

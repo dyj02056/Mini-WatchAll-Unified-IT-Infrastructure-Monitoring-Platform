@@ -22,11 +22,12 @@ describe("db 선택", () => {
 describe("memory 어댑터", () => {
   it("티켓 upsert/조회와 자산 목록", async () => {
     const db = createMemoryDb();
+    expect(await createMemoryDb().listTickets()).toEqual(await db.listTickets());
     await db.upsertTickets("s1", [{ id: "T1", alertId: "a", title: "t", priority: "긴급", status: "신규", createdAt: 1 }]);
     await db.upsertTickets("s1", [{ id: "T1", alertId: "a", title: "t", priority: "긴급", status: "해결", createdAt: 1, closedAt: 2 }]);
-    const list = await db.listTickets();
-    expect(list).toHaveLength(1);
-    expect(list[0].status).toBe("해결");
+    const list = await createMemoryDb().listTickets(); // 다른 인스턴스에서도 공유되는지 확인
+    expect(list.filter((t) => t.id === "T1")).toHaveLength(1);
+    expect(list.find((t) => t.id === "T1")!.status).toBe("해결");
     await db.saveRun({ scenario: "x", action: "apply", at: 1, alerts: 0, tickets: 0 });
     expect(await db.listAssets()).toEqual(SEED_ASSETS);
   });

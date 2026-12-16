@@ -1,0 +1,10 @@
+route:
+  receiver: glpi-ticket
+  group_by: [alertname, instance]
+  group_wait: 10s
+  repeat_interval: 4h
+receivers:
+  - name: glpi-ticket           # Alertmanager → 어댑터 → GLPI REST 티켓 생성
+    webhook_configs:
+      - url: http://glpi-adapter:8080/alert
+        send_resolved: true

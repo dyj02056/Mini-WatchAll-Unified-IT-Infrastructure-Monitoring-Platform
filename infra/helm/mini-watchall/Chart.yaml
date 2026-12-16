@@ -1,0 +1,9 @@
+apiVersion: v2
+name: mini-watchall
+description: Mini WatchAll 관제 스택 (Prometheus, Grafana, Loki, Alertmanager, kube-state-metrics, GLPI 어댑터)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+dependencies:
+  - { name: kube-prometheus-stack, version: "~70.0.0", repository: "https://prometheus-community.github.io/helm-charts", condition: prometheus.enabled }
+  - { name: loki-stack, version: "~2.10.0", repository: "https://grafana.github.io/helm-charts", condition: loki.enabled }

@@ -1,0 +1,21 @@
+# 서버 측 관제 스택(비 K8s 모드): docker compose -f docker-compose.monitoring.yml up -d
+services:
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    volumes: ["./prometheus:/etc/prometheus:ro"]
+    ports: ["9090:9090"]
+  alertmanager:
+    image: prom/alertmanager:v0.28.0
+    volumes: ["./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["9093:9093"]
+  snmp-exporter: { image: "prom/snmp-exporter:v0.28.0", ports: ["9116:9116"] }
+  blackbox-exporter: { image: "prom/blackbox-exporter:v0.25.0", ports: ["9115:9115"] }
+  loki:
+    image: grafana/loki:3.3.0
+    volumes: ["./loki/loki-config.yml:/etc/loki/local-config.yaml:ro"]
+    ports: ["3100:3100"]
+  grafana:
+    image: grafana/grafana:11.4.0
+    volumes: ["./grafana/provisioning:/etc/grafana/provisioning:ro", "./grafana/dashboards:/var/lib/grafana/dashboards:ro"]
+    ports: ["3000:3000"]
+  ntopng: { image: "ntop/ntopng:stable", ports: ["3001:3000"] }

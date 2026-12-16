@@ -1,0 +1,25 @@
+# node_exporter 자동 배포 + 정기점검 — 실행: ansible-playbook -i inventory.ini site.yml
+- name: 서버 에이전트 배포
+  hosts: servers
+  become: true
+  vars: { node_exporter_version: "1.8.2" }
+  tasks:
+    - name: node_exporter 다운로드
+      ansible.builtin.unarchive:
+        src: "https://github.com/prometheus/node_exporter/releases/download/v{{ node_exporter_version }}/node_exporter-{{ node_exporter_version }}.linux-amd64.tar.gz"
+        dest: /opt
+        remote_src: true
+        creates: "/opt/node_exporter-{{ node_exporter_version }}.linux-amd64"
+    - name: systemd 유닛 배포
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/node_exporter.service
+        content: |
+          [Unit]
+          Description=node_exporter
+          [Service]
+          ExecStart=/opt/node_exporter-{{ node_exporter_version }}.linux-amd64/node_exporter
+          [Install]
+          WantedBy=multi-user.target
+    - name: 서비스 기동
+      ansible.builtin.systemd: { name: node_exporter, enabled: true, state: started, daemon_reload: true }
+- import_playbook: healthcheck.yml

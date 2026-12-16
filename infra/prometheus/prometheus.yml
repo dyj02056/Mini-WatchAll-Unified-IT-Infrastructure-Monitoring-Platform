@@ -1,0 +1,25 @@
+global: { scrape_interval: 15s, evaluation_interval: 15s }
+rule_files: ["rules/*.yml"]
+alerting:
+  alertmanagers: [{ static_configs: [{ targets: ["alertmanager:9093"] }] }]
+scrape_configs:
+  - job_name: node            # 서버 3대 node_exporter
+    static_configs: [{ targets: ["10.1.0.10:9100", "10.2.0.10:9100", "10.3.0.10:9100"], labels: { env: lab } }]
+  - job_name: snmp            # 라우터 인터페이스 상태 (snmp_exporter)
+    metrics_path: /snmp
+    params: { module: [if_mib] }
+    static_configs: [{ targets: ["10.0.12.1", "10.0.13.1", "10.0.23.1"] }]
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: snmp-exporter:9116 }
+  - job_name: blackbox        # 거점 간 ICMP 회선 점검
+    metrics_path: /probe
+    params: { module: [icmp] }
+    static_configs: [{ targets: ["10.1.0.1", "10.2.0.1", "10.3.0.1"] }]
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: blackbox-exporter:9115 }
+  - job_name: kube-state-metrics
+    static_configs: [{ targets: ["kube-state-metrics.monitoring.svc:8080"] }]

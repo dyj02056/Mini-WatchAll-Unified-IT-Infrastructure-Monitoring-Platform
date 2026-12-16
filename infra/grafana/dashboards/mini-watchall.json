@@ -1,0 +1,14 @@
+{
+  "title": "Mini WatchAll — 통합 대시보드",
+  "uid": "mini-watchall",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    { "id": 1, "type": "stat", "title": "회선 상태", "gridPos": { "x": 0, "y": 0, "w": 6, "h": 5 }, "targets": [{ "expr": "ifOperStatus == bool 1" }] },
+    { "id": 2, "type": "timeseries", "title": "트래픽 (bps)", "gridPos": { "x": 6, "y": 0, "w": 9, "h": 5 }, "targets": [{ "expr": "rate(ifHCInOctets[5m]) * 8" }] },
+    { "id": 3, "type": "gauge", "title": "서버 디스크 사용률", "gridPos": { "x": 15, "y": 0, "w": 9, "h": 5 }, "targets": [{ "expr": "(1 - node_filesystem_avail_bytes{mountpoint=\"/\"} / node_filesystem_size_bytes{mountpoint=\"/\"}) * 100" }] },
+    { "id": 4, "type": "stat", "title": "비정상 Pod", "gridPos": { "x": 0, "y": 5, "w": 8, "h": 5 }, "targets": [{ "expr": "sum(kube_pod_status_phase{phase!~\"Running|Succeeded\"})" }] },
+    { "id": 5, "type": "logs", "title": "보안 이벤트 (Wazuh/Loki)", "datasource": "Loki", "gridPos": { "x": 8, "y": 5, "w": 16, "h": 5 }, "targets": [{ "expr": "{job=\"wazuh\"} |~ \"level\":(10|12)" }] },
+    { "id": 6, "type": "alertlist", "title": "활성 알림", "gridPos": { "x": 0, "y": 10, "w": 24, "h": 6 } }
+  ]
+}

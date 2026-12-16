@@ -1,0 +1,20 @@
+# 3거점 가상 토폴로지 (HQ · Branch-A · Branch-B) — 실행: sudo containerlab deploy -t mini-watchall.clab.yml
+name: mini-watchall
+topology:
+  kinds:
+    linux:
+      image: quay.io/frrouting/frr:10.2.1
+  nodes:
+    r-hq:       { kind: linux, binds: ["configs/r-hq.conf:/etc/frr/frr.conf", "configs/daemons:/etc/frr/daemons"] }
+    r-a:        { kind: linux, binds: ["configs/r-a.conf:/etc/frr/frr.conf", "configs/daemons:/etc/frr/daemons"] }
+    r-b:        { kind: linux, binds: ["configs/r-b.conf:/etc/frr/frr.conf", "configs/daemons:/etc/frr/daemons"] }
+    srv-hq:     { kind: linux, image: rockylinux:9, exec: ["ip addr add 10.1.0.10/24 dev eth1", "ip route replace default via 10.1.0.1"] }
+    srv-a:      { kind: linux, image: rockylinux:9, exec: ["ip addr add 10.2.0.10/24 dev eth1", "ip route replace default via 10.2.0.1"] }
+    srv-b:      { kind: linux, image: rockylinux:9, exec: ["ip addr add 10.3.0.10/24 dev eth1", "ip route replace default via 10.3.0.1"] }
+  links:
+    - endpoints: ["r-hq:eth1", "r-a:eth1"]   # WAN 10.0.12.0/30
+    - endpoints: ["r-hq:eth2", "r-b:eth1"]   # WAN 10.0.13.0/30
+    - endpoints: ["r-a:eth2", "r-b:eth2"]    # WAN 10.0.23.0/30
+    - endpoints: ["r-hq:eth3", "srv-hq:eth1"]
+    - endpoints: ["r-a:eth3", "srv-a:eth1"]
+    - endpoints: ["r-b:eth3", "srv-b:eth1"]

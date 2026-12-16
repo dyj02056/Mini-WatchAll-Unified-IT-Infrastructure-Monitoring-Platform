@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: glpi-adapter, namespace: itsm, labels: { app: glpi-adapter } }
+spec:
+  replicas: {{ .Values.glpiAdapter.replicas }}
+  selector: { matchLabels: { app: glpi-adapter } }
+  template:
+    metadata: { labels: { app: glpi-adapter } }
+    spec:
+      containers:
+        - name: adapter
+          image: {{ .Values.glpiAdapter.image }}
+          command: ["python", "/app/glpi_adapter.py"]
+          env:
+            - { name: GLPI_URL, value: {{ .Values.glpiAdapter.glpiUrl | quote }} }
+            - name: GLPI_APP_TOKEN
+              valueFrom: { secretKeyRef: { name: {{ .Values.glpiAdapter.secretName }}, key: app-token } }
+            - name: GLPI_USER_TOKEN
+              valueFrom: { secretKeyRef: { name: {{ .Values.glpiAdapter.secretName }}, key: user-token } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: glpi-adapter, namespace: itsm }
+spec:
+  selector: { app: glpi-adapter }
+  ports: [{ port: 8080, targetPort: 8080 }]

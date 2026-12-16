@@ -1,0 +1,12 @@
+# 정기점검: 디스크·업타임·에이전트 상태 점검
+- name: 서버 정기점검
+  hosts: servers
+  tasks:
+    - name: 루트 디스크 사용률
+      ansible.builtin.shell: "df --output=pcent / | tail -1 | tr -dc 0-9"
+      register: disk
+      changed_when: false
+    - name: 디스크 90% 초과 시 실패
+      ansible.builtin.assert: { that: "disk.stdout | int <= 90", fail_msg: "디스크 사용률 {{ disk.stdout }}%" }
+    - name: node_exporter 응답
+      ansible.builtin.uri: { url: "http://localhost:9100/metrics", status_code: 200 }

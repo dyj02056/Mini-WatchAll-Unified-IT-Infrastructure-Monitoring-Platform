@@ -1,0 +1,16 @@
+# 관제 플랫폼 자체를 k3s 에 Helm 으로 배포: helm dependency update && helm upgrade --install mw . -n monitoring --create-namespace
+prometheus: { enabled: true }
+loki: { enabled: true }
+kube-prometheus-stack:
+  kubeStateMetrics: { enabled: true }
+  alertmanager:
+    config:
+      route: { receiver: glpi-ticket, group_by: [alertname] }
+      receivers:
+        - name: glpi-ticket
+          webhook_configs: [{ url: "http://glpi-adapter.itsm.svc:8080/alert", send_resolved: true }]
+glpiAdapter:
+  image: python:3.12-slim
+  replicas: 1
+  glpiUrl: http://glpi.itsm.svc/apirest.php
+  secretName: glpi-tokens

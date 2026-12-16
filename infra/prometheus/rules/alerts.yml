@@ -1,0 +1,19 @@
+# 시뮬레이터(lib/sim/rules.ts)와 동일한 임계값
+groups:
+  - name: mini-watchall
+    rules:
+      - alert: LinkDown
+        expr: ifOperStatus{ifDescr=~"eth[12]"} == 2
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "회선 다운: {{ $labels.instance }} {{ $labels.ifDescr }}" }
+      - alert: DiskUsageHigh
+        expr: (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 > 90
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "디스크 사용률 {{ $value | printf \"%.0f\" }}% — {{ $labels.instance }}" }
+      - alert: PodCrashLoop
+        expr: kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"} == 1 or increase(kube_pod_container_status_restarts_total[10m]) >= 3
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: "Pod 크래시: {{ $labels.namespace }}/{{ $labels.pod }}" }

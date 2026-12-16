@@ -1,0 +1,16 @@
+# GLPI 서비스 데스크 + 웹훅 어댑터 (비밀번호는 .env 로 주입)
+services:
+  db:
+    image: mariadb:11
+    environment: { MARIADB_DATABASE: glpi, MARIADB_USER: glpi, MARIADB_PASSWORD: "${GLPI_DB_PASSWORD}", MARIADB_ROOT_PASSWORD: "${GLPI_DB_ROOT_PASSWORD}" }
+    volumes: ["glpi-db:/var/lib/mysql"]
+  glpi:
+    image: diouxx/glpi:latest
+    ports: ["8081:80"]
+    depends_on: [db]
+  glpi-adapter:
+    image: python:3.12-slim
+    command: python /app/glpi_adapter.py
+    volumes: ["./glpi_adapter.py:/app/glpi_adapter.py:ro"]
+    environment: { GLPI_URL: "http://glpi/apirest.php", GLPI_APP_TOKEN: "${GLPI_APP_TOKEN}", GLPI_USER_TOKEN: "${GLPI_USER_TOKEN}" }
+volumes: { glpi-db: {} }
